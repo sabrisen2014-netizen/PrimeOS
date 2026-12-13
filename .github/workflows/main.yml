@@ -1,0 +1,33 @@
+name: Build PrimeOS ISO
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu Cek
+        uses: actions/checkout@v4
+
+      - name: Gerekli Araclari Kur
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y live-build debootstrap squashfs-tools xorriso
+
+      - name: PrimeOS ISO Derle
+        run: |
+          chmod +x build.sh
+          sudo ./build.sh
+
+      - name: ISO Dosyasini Yayinla (Release)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0-${{ github.run_number }}
+          name: PrimeOS 1.0 (Build #${{ github.run_number }})
+          files: PrimeOS-1.0-amd64.iso
