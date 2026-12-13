@@ -4,15 +4,8 @@ set -e
 mkdir -p primeos-build
 cd primeos-build
 
-# Debian 12 (Bookworm) gercek depo adresleri ile yapilandir
 lb config \
-  --mode debian \
   --distribution bookworm \
-  --mirror-bootstrap "http://debian.org" \
-  --mirror-chroot "http://debian.org" \
-  --mirror-chroot-security "http://debian.org" \
-  --mirror-binary "http://debian.org" \
-  --mirror-binary-security "http://debian.org" \
   --archive-areas "main contrib non-free non-free-firmware" \
   --architectures amd64 \
   --binary-images iso-hybrid \
@@ -21,7 +14,6 @@ lb config \
   --iso-volume "PRIMEOS_LIVE" \
   --memtest none
 
-# 1 GB RAM + Minecraft + Oyun/Multimedya paket listesi
 mkdir -p config/package-lists
 cat << 'EOF' > config/package-lists/primeos.list.chroot
 xfce4
@@ -51,7 +43,6 @@ wget
 curl
 EOF
 
-# PrimeOS marka kimligi ve acilis ayarlari
 mkdir -p config/includes.chroot/etc
 echo "PrimeOS" > config/includes.chroot/etc/hostname
 
@@ -65,7 +56,6 @@ ID_LIKE=debian
 HOME_URL="https://github.com"
 EOF
 
-# 1 GB RAM icin ZRAM sikistirma ayari (%75 bellek sikistirma)
 mkdir -p config/includes.chroot/etc/default
 cat << 'EOF' > config/includes.chroot/etc/default/zramswap
 ALGO=zstd
@@ -73,14 +63,11 @@ PERCENT=75
 PRIORITY=100
 EOF
 
-# Java icin 1 GB RAM optimizasyonu
 mkdir -p config/includes.chroot/etc/profile.d
 cat << 'EOF' > config/includes.chroot/etc/profile.d/primeos-java.sh
 export _JAVA_OPTIONS="-Xmx650M -Xms256M -XX:+UseG1GC"
 EOF
 
-# ISO dosyasini derle
-sudo lb build
+lb build
 
-# Ciktiyi isimlendir
 mv live-image-amd64.hybrid.iso ../PrimeOS-1.0-amd64.iso
