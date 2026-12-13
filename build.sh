@@ -4,7 +4,7 @@ set -e
 mkdir -p primeos-build
 cd primeos-build
 
-# Debian 12 (Bookworm) sunucu adresleri ve ayarlari ile yapilandir
+# Debian 12 (Bookworm) gercek depo adresleri ile yapilandir
 lb config \
   --mode debian \
   --distribution bookworm \
