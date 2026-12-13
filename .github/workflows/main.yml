@@ -11,19 +11,22 @@ permissions:
 jobs:
   build-iso:
     runs-on: ubuntu-latest
+    container:
+      image: debian:bookworm
+      options: --privileged
     steps:
-      - name: Depoyu Cek
-        uses: actions/checkout@v4
-
       - name: Gerekli Araclari Kur
         run: |
-          sudo apt-get update
-          sudo apt-get install -y live-build debootstrap squashfs-tools xorriso
+          apt-get update
+          apt-get install -y live-build debootstrap squashfs-tools xorriso ca-certificates git curl wget
+
+      - name: Depoyu Cek
+        uses: actions/checkout@v4
 
       - name: PrimeOS ISO Derle
         run: |
           chmod +x build.sh
-          sudo ./build.sh
+          ./build.sh
 
       - name: ISO Dosyasini Yayinla (Release)
         uses: softprops/action-gh-release@v2
