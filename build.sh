@@ -4,9 +4,15 @@ set -e
 mkdir -p primeos-build
 cd primeos-build
 
-# Debian 12 (Bookworm) tabanli ultra hafif canli sistem yapilandirmasi
+# Debian 12 (Bookworm) sunucu adresleri ve ayarlari ile yapilandir
 lb config \
+  --mode debian \
   --distribution bookworm \
+  --mirror-bootstrap "http://debian.org" \
+  --mirror-chroot "http://debian.org" \
+  --mirror-chroot-security "http://debian.org" \
+  --mirror-binary "http://debian.org" \
+  --mirror-binary-security "http://debian.org" \
   --archive-areas "main contrib non-free non-free-firmware" \
   --architectures amd64 \
   --binary-images iso-hybrid \
@@ -59,7 +65,7 @@ ID_LIKE=debian
 HOME_URL="https://github.com"
 EOF
 
-# 1 GB RAM icin ZRAM sikistirma ayari (%75 bellek sikistirma - Minecraft icin artirildi)
+# 1 GB RAM icin ZRAM sikistirma ayari (%75 bellek sikistirma)
 mkdir -p config/includes.chroot/etc/default
 cat << 'EOF' > config/includes.chroot/etc/default/zramswap
 ALGO=zstd
@@ -67,7 +73,7 @@ PERCENT=75
 PRIORITY=100
 EOF
 
-# Java icin 1 GB RAM optimizasyonu (Otomatik dusuk bellek bayraklari)
+# Java icin 1 GB RAM optimizasyonu
 mkdir -p config/includes.chroot/etc/profile.d
 cat << 'EOF' > config/includes.chroot/etc/profile.d/primeos-java.sh
 export _JAVA_OPTIONS="-Xmx650M -Xms256M -XX:+UseG1GC"
